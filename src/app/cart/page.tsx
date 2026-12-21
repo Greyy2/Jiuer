@@ -54,25 +54,25 @@ export default function CartPage() {
             </div>
           </div>
         ) : (
-          /* Split 2-column layout matching designUI/cart.jpeg + Jieur.md 4.5 */
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          /* Split 2-column layout side-by-side on mobile & desktop */
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-8 items-start">
             {/* Left: Cart Items */}
-            <div className="lg:col-span-7 rounded-3xl border-2 border-cocoa-800 bg-white p-4 sm:p-7 shadow-pop">
-              <div className="flex items-baseline justify-between gap-3 border-b border-neutral-200 pb-4">
-                <div>
-                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-cocoa-900">Your Cart</h1>
-                  <p className="text-xs text-neutral-500 mt-0.5">{cart.length} item(s) · Try code CROCHET15 for 15% off</p>
+            <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-white p-2.5 sm:p-7 shadow-pop min-w-0">
+              <div className="flex flex-wrap items-baseline justify-between gap-1 sm:gap-3 border-b border-neutral-200 pb-2.5 sm:pb-4">
+                <div className="min-w-0">
+                  <h1 className="font-display text-sm sm:text-3xl font-bold text-cocoa-900">Your Cart</h1>
+                  <p className="text-[9.5px] sm:text-xs text-neutral-500 mt-0.5 leading-tight">{cart.length} item(s) · Code CROCHET15</p>
                 </div>
-                <Link href="/shop" className="text-xs font-bold text-blush-500 hover:underline whitespace-nowrap shrink-0">
-                  ← Continue Shopping
+                <Link href="/shop" className="text-[9.5px] sm:text-xs font-bold text-blush-500 hover:underline whitespace-nowrap shrink-0">
+                  ← Shop
                 </Link>
               </div>
 
               {cart.length === 0 ? (
-                <div className="py-12 text-center">
-                  <p className="font-display text-lg font-bold text-cocoa-900">Your crochet bag is empty</p>
-                  <p className="text-xs text-neutral-500 mt-1">Add flowers, plushies, or custom creations to request an order.</p>
-                  <Link href="/shop" className="btn-pop mt-5">Explore Shop →</Link>
+                <div className="py-6 sm:py-12 text-center">
+                  <p className="font-display text-xs sm:text-lg font-bold text-cocoa-900">Your bag is empty</p>
+                  <p className="text-[10px] sm:text-xs text-neutral-500 mt-1">Add flowers or plushies to order.</p>
+                  <Link href="/shop" className="btn-pop mt-3 sm:mt-5 text-[10.5px] sm:text-sm px-3 sm:px-6 py-1.5 sm:py-2.5">Explore Shop →</Link>
                 </div>
               ) : (
                 <div className="divide-y divide-neutral-100">
@@ -115,14 +115,14 @@ export default function CartPage() {
               )}
 
               {/* Totals Summary */}
-              <div className="mt-5 pt-4 border-t border-neutral-200 space-y-2 text-xs">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-neutral-600">Coupon Code:</span>
+              <div className="mt-3 sm:mt-5 pt-2.5 sm:pt-4 border-t border-neutral-200 space-y-1.5 sm:space-y-2 text-[10px] sm:text-xs">
+                <div className="flex items-center justify-between gap-1.5 sm:gap-3">
+                  <span className="text-neutral-600">Coupon:</span>
                   <input
                     value={coupon}
                     onChange={(e) => setCoupon(e.target.value)}
                     placeholder="CROCHET15"
-                    className="h-8 w-36 rounded-full border border-neutral-300 px-3 text-xs font-bold uppercase"
+                    className="h-6 sm:h-8 w-20 sm:w-36 rounded-full border border-neutral-300 px-2 sm:px-3 text-[9.5px] sm:text-xs font-bold uppercase"
                   />
                 </div>
                 <div className="flex justify-between text-neutral-600">
@@ -131,63 +131,63 @@ export default function CartPage() {
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-emerald-700 font-semibold">
-                    <span>Discount (CROCHET15)</span>
+                    <span>Discount</span>
                     <span>-${discount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-neutral-600">
-                  <span>Estimated Shipping (Free $75+)</span>
+                  <span>Shipping</span>
                   <span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
                 </div>
-                <div className="flex justify-between font-display text-lg font-bold text-cocoa-900 pt-2 border-t border-neutral-200">
-                  <span>Estimated Total</span>
+                <div className="flex justify-between font-display text-xs sm:text-lg font-bold text-cocoa-900 pt-1.5 sm:pt-2 border-t border-neutral-200">
+                  <span>Total</span>
                   <span>${total.toFixed(2)}</span>
                 </div>
               </div>
             </div>
 
             {/* Right: Order Request Form (No auto payment gateway in MVP per Jieur.md 4.5) */}
-            <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-3xl border-2 border-cocoa-800 bg-blush-50/70 p-4 sm:p-5 shadow-pop space-y-3">
+            <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-blush-50/70 p-2.5 sm:p-5 shadow-pop space-y-2 sm:space-y-3 min-w-0">
               <div>
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-cocoa-900">Order Request Details</h2>
-                <p className="text-[11px] sm:text-xs text-neutral-600 mt-0.5">
-                  Submit your handmade order request — our studio confirms stock &amp; manual payment via Zalo/Email.
+                <h2 className="font-display text-sm sm:text-2xl font-bold text-cocoa-900 leading-tight">Order Request</h2>
+                <p className="text-[9.5px] sm:text-xs text-neutral-600 mt-0.5 leading-tight">
+                  Studio confirms stock &amp; payment via Zalo/Email.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-3">
                 <div>
-                  <label className="text-[11px] sm:text-xs font-bold text-cocoa-900 block mb-1">Full Name *</label>
-                  <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Emma Watson" className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs sm:text-sm" />
+                  <label className="text-[9.5px] sm:text-xs font-bold text-cocoa-900 block mb-0.5">Full Name *</label>
+                  <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Emma Watson" className="w-full h-7 sm:h-9 rounded-lg sm:rounded-xl border-2 border-cocoa-800/20 bg-white px-2 text-[10.5px] sm:text-sm" />
                 </div>
                 <div>
-                  <label className="text-[11px] sm:text-xs font-bold text-cocoa-900 block mb-1">Phone / Zalo *</label>
-                  <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+84 / +1..." className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs sm:text-sm" />
+                  <label className="text-[9.5px] sm:text-xs font-bold text-cocoa-900 block mb-0.5">Phone / Zalo *</label>
+                  <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+84 / +1..." className="w-full h-7 sm:h-9 rounded-lg sm:rounded-xl border-2 border-cocoa-800/20 bg-white px-2 text-[10.5px] sm:text-sm" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-3">
                 <div>
-                  <label className="text-[11px] sm:text-xs font-bold text-cocoa-900 block mb-1">Email *</label>
-                  <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="emma@example.com" className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs sm:text-sm" />
+                  <label className="text-[9.5px] sm:text-xs font-bold text-cocoa-900 block mb-0.5">Email *</label>
+                  <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="emma@example.com" className="w-full h-7 sm:h-9 rounded-lg sm:rounded-xl border-2 border-cocoa-800/20 bg-white px-2 text-[10.5px] sm:text-sm" />
                 </div>
                 <div>
-                  <label className="text-[11px] sm:text-xs font-bold text-cocoa-900 block mb-1">Shipping Address *</label>
-                  <input required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, City, Zip..." className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs sm:text-sm" />
+                  <label className="text-[9.5px] sm:text-xs font-bold text-cocoa-900 block mb-0.5">Address *</label>
+                  <input required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, City..." className="w-full h-7 sm:h-9 rounded-lg sm:rounded-xl border-2 border-cocoa-800/20 bg-white px-2 text-[10.5px] sm:text-sm" />
                 </div>
               </div>
 
-              <label className="flex items-start gap-2 text-[11px] sm:text-xs text-neutral-600 cursor-pointer">
-                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5" />
-                <span>I understand handmade items take 2–7 days to craft and confirm deposit/payment policy.</span>
+              <label className="flex items-start gap-1.5 text-[9.5px] sm:text-xs text-neutral-600 cursor-pointer leading-tight">
+                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
+                <span>Handmade takes 2–7 days to craft.</span>
               </label>
 
-              <button type="submit" disabled={!cart.length} className="btn-pop w-full h-11 text-sm sm:text-base disabled:opacity-50">
-                Submit Order Request — ${total.toFixed(2)}
+              <button type="submit" disabled={!cart.length} className="btn-pop w-full h-8 sm:h-11 text-[10.5px] sm:text-base px-2 disabled:opacity-50">
+                Submit — ${total.toFixed(2)}
               </button>
 
-              <p className="text-[11px] text-neutral-500 flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-sage-700" />
-                <span>Status: PENDING_CONFIRMATION · No card charged online</span>
+              <p className="text-[9px] sm:text-[11px] text-neutral-500 flex items-center justify-center gap-1 leading-tight">
+                <ShieldCheck className="w-3 h-3 sm:w-4 sm:h-4 text-sage-700 shrink-0" />
+                <span>No card charged online</span>
               </p>
             </form>
           </div>
