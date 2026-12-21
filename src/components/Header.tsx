@@ -169,8 +169,8 @@ export default function Header() {
             })}
           </div>
 
-          {/* Row 2: Theme / Occasion Filter */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {/* Row 2: Theme / Occasion Filter (Desktop & tablet only to keep mobile header compact) */}
+          <div className="hidden sm:flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-400 shrink-0 mr-1">
               Theme:
             </span>

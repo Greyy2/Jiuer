@@ -81,8 +81,8 @@ export default function CuratedSection({
             </Link>
           </div>
 
-          {/* RIGHT (3 cols): Scalloped Starburst Badge + Compact Top 2 Photo */}
-          <div className="md:col-span-3 flex flex-col justify-between items-end h-full gap-4">
+          {/* CỘT PHẢI: Desktop only — tránh mobile bị kéo dài rối mắt */}
+          <div className="hidden md:flex md:col-span-3 flex-col justify-between items-end h-full gap-4">
             <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center text-center p-2 self-end">
               <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full text-sage-700 fill-current drop-shadow-xs">
                 <path d="M50 0 C54 7 59 7 66 3 C72 0 76 3 80 9 C84 15 88 17 95 18 C100 22 101 27 98 34 C95 40 97 44 100 50 C97 56 95 60 98 66 C101 73 100 78 95 82 C88 83 84 85 80 91 C76 97 72 100 66 97 C59 93 54 93 50 100 C46 93 41 93 34 97 C28 100 24 97 20 91 C16 85 12 83 5 82 C0 78 -1 73 2 66 C5 60 3 56 0 50 C3 44 5 40 2 34 C-1 27 0 22 5 18 C12 17 16 15 20 9 C24 3 28 0 34 3 C41 7 46 7 50 0 Z" />
@@ -118,8 +118,10 @@ export default function CuratedSection({
         </Link>
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
+        {products.map((p, idx) => (
+          <div key={p.id} className={idx >= 4 ? "hidden lg:block" : ""}>
+            <ProductCard product={p} />
+          </div>
         ))}
       </div>
     </section>

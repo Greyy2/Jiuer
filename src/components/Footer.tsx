@@ -16,9 +16,9 @@ export default function Footer() {
 
       <div className="bg-blush-100 border-b-2 border-cocoa-800/10">
         <div className="content-container py-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-2 md:grid-cols-12 gap-6 md:gap-8 items-start">
             {/* Col 1: Studio Brand & Contact Card */}
-            <div className="md:col-span-4 flex flex-col gap-4">
+            <div className="col-span-2 md:col-span-4 flex flex-col gap-3">
               <div className="flex items-center gap-3">
                 <Mascot className="h-14 w-14 animate-float" />
                 <div>
@@ -67,8 +67,8 @@ export default function Footer() {
               <Link href="/workspace" className="hover:text-blush-500 font-bold text-sage-700">Business Workspace (Admin)</Link>
             </div>
 
-            {/* Col 4: Craft Promise */}
-            <div className="md:col-span-3 rounded-2xl border-2 border-cocoa-800 bg-white p-4 shadow-pop">
+            {/* Col 4: Craft Promise (Desktop/Tablet only to keep mobile footer compact) */}
+            <div className="hidden md:block md:col-span-3 rounded-2xl border-2 border-cocoa-800 bg-white p-4 shadow-pop">
               <p className="font-display text-sm font-bold text-cocoa-900">100% Handmade Guarantee</p>
               <p className="text-xs text-neutral-600 mt-1.5 leading-relaxed">
                 Every Jieur creation is crocheted by hand using soft milk cotton yarn, with clear labeling between real studio photos and mockups.

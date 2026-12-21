@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="content-container">
         {/* LAYERED TOTORO-STYLE HERO STAGE */}
         <div className="relative w-full rounded-2xl sm:rounded-3xl border-2 sm:border-[3px] border-cocoa-800 bg-[#405B49] shadow-pop-lg overflow-hidden group/stage">
-          <div className="relative w-full min-h-[430px] sm:min-h-[470px] md:min-h-[520px] flex items-center">
+          <div className="relative w-full min-h-[290px] sm:min-h-[450px] md:min-h-[520px] flex items-center">
             {/* LAYER 1: Crochet Background Photo + Soft Readability Scrim */}
             <Image
               src="/images/crochet/baby-gifts.jpg"
@@ -60,8 +60,8 @@ export default function Hero() {
             </div>
 
             {/* LAYER 4: Left Typography & Sticker-Style CTA Buttons */}
-            <div className="relative z-20 px-5 sm:px-12 py-10 sm:py-12 max-w-xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-cocoa-800 bg-blush-100 px-3 py-0.5 text-[10.5px] sm:text-[11px] font-display font-bold text-cocoa-800 mb-4 -rotate-1 shadow-sm">
+            <div className="relative z-20 px-5 sm:px-12 py-8 sm:py-12 max-w-xl">
+              <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full border-2 border-cocoa-800 bg-blush-100 px-3 py-0.5 text-[11px] font-display font-bold text-cocoa-800 mb-4 -rotate-1 shadow-sm">
                 <span>SOFT MILK COTTON COLLECTION</span>
               </div>
 
@@ -70,18 +70,18 @@ export default function Hero() {
                 <span className="hero-title-sub">CROCHET TREASURES</span>
               </h1>
 
-              <p className="mt-5 sm:mt-6 text-white font-hand text-[19px] sm:text-[26px] leading-snug drop-shadow">
-                Forever yarn blooms, cozy 4-ply plushies &amp; custom gifts stitched with warmth.
+              <p className="mt-4 sm:mt-6 text-white font-hand text-[17px] sm:text-[26px] leading-snug drop-shadow max-w-[260px] sm:max-w-none">
+                Forever yarn blooms &amp; cozy plushies stitched with warmth.
               </p>
 
-              <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
+              <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
                 <Link href="/shop" className="shop-button">
                   <span>Explore Shop</span>
                   <span>→</span>
                 </Link>
                 <Link
                   href="/shop?type=custom"
-                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-white/85 bg-white/15 backdrop-blur-sm px-5 py-2.5 font-display text-xs sm:text-sm font-bold text-white hover:bg-white hover:text-cocoa-900 transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-full border-2 border-white/85 bg-white/15 backdrop-blur-sm px-5 py-2.5 font-display text-sm font-bold text-white hover:bg-white hover:text-cocoa-900 transition-colors"
                 >
                   <span>Custom Order</span>
                 </Link>
