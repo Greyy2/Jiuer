@@ -30,7 +30,7 @@ const TRUST_POINTS = [
 
 export default function TrustBar() {
   return (
-    <section className="relative -mt-4 sm:-mt-5 z-20 content-container mb-4 sm:mb-6">
+    <section className="relative mt-4 sm:mt-6 z-20 content-container mb-6 sm:mb-10">
       <div className="rounded-2xl border-2 border-cocoa-800 bg-white p-3.5 sm:p-5 shadow-pop">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {TRUST_POINTS.map((item, idx) => (

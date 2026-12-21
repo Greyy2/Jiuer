@@ -147,39 +147,41 @@ export default function CartPage() {
             </div>
 
             {/* Right: Order Request Form (No auto payment gateway in MVP per Jieur.md 4.5) */}
-            <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-3xl border-2 border-cocoa-800 bg-blush-50/70 p-6 shadow-pop space-y-4">
+            <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-3xl border-2 border-cocoa-800 bg-blush-50/70 p-4 sm:p-5 shadow-pop space-y-3">
               <div>
-                <h2 className="font-display text-2xl font-bold text-cocoa-900">Order Request Details</h2>
-                <p className="text-xs text-neutral-600 mt-1">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-cocoa-900">Order Request Details</h2>
+                <p className="text-[11px] sm:text-xs text-neutral-600 mt-0.5">
                   Submit your handmade order request — our studio confirms stock &amp; manual payment via Zalo/Email.
                 </p>
               </div>
 
-              <div>
-                <label className="text-xs font-bold text-cocoa-900 block mb-1">Full Name *</label>
-                <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Emma Watson" className="w-full h-10 rounded-xl border-2 border-cocoa-800/20 bg-white px-3 text-sm" />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                 <div>
-                  <label className="text-xs font-bold text-cocoa-900 block mb-1">Email *</label>
-                  <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="emma@example.com" className="w-full h-10 rounded-xl border-2 border-cocoa-800/20 bg-white px-3 text-sm" />
+                  <label className="text-[11px] sm:text-xs font-bold text-cocoa-900 block mb-1">Full Name *</label>
+                  <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Emma Watson" className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs sm:text-sm" />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-cocoa-900 block mb-1">Phone / Zalo *</label>
-                  <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+84 / +1..." className="w-full h-10 rounded-xl border-2 border-cocoa-800/20 bg-white px-3 text-sm" />
+                  <label className="text-[11px] sm:text-xs font-bold text-cocoa-900 block mb-1">Phone / Zalo *</label>
+                  <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+84 / +1..." className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs sm:text-sm" />
                 </div>
               </div>
-              <div>
-                <label className="text-xs font-bold text-cocoa-900 block mb-1">Shipping Address *</label>
-                <textarea required rows={2} value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, City, State / Country, Zip..." className="w-full rounded-xl border-2 border-cocoa-800/20 bg-white p-3 text-sm" />
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div>
+                  <label className="text-[11px] sm:text-xs font-bold text-cocoa-900 block mb-1">Email *</label>
+                  <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="emma@example.com" className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs sm:text-sm" />
+                </div>
+                <div>
+                  <label className="text-[11px] sm:text-xs font-bold text-cocoa-900 block mb-1">Shipping Address *</label>
+                  <input required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, City, Zip..." className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs sm:text-sm" />
+                </div>
               </div>
 
-              <label className="flex items-start gap-2 text-xs text-neutral-600 cursor-pointer">
+              <label className="flex items-start gap-2 text-[11px] sm:text-xs text-neutral-600 cursor-pointer">
                 <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5" />
                 <span>I understand handmade items take 2–7 days to craft and confirm deposit/payment policy.</span>
               </label>
 
-              <button type="submit" disabled={!cart.length} className="btn-pop w-full h-12 text-base disabled:opacity-50">
+              <button type="submit" disabled={!cart.length} className="btn-pop w-full h-11 text-sm sm:text-base disabled:opacity-50">
                 Submit Order Request — ${total.toFixed(2)}
               </button>
 
