@@ -3,7 +3,7 @@
 import React, { Suspense, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { CheckCircle2, Minus, Plus, ShieldCheck, Trash2 } from "lucide-react"
+import { CheckCircle2, Mail, Minus, Plus, ShieldCheck, Trash2, X } from "lucide-react"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import { useStore } from "@/lib/store-context"
@@ -16,6 +16,7 @@ export default function CartPage() {
   const [address, setAddress] = useState("")
   const [coupon, setCoupon] = useState("")
   const [agreed, setAgreed] = useState(true)
+  const [orderOpen, setOrderOpen] = useState(false)
 
   const shipping = cartSubtotal >= 75 || cartSubtotal === 0 ? 0 : 5.95
   const discount = coupon.trim().toUpperCase() === "CROCHET15" ? Number((cartSubtotal * 0.15).toFixed(2)) : 0
@@ -25,6 +26,7 @@ export default function CartPage() {
     e.preventDefault()
     if (!cart.length || !agreed) return
     submitOrderRequest({ name, email, phone, address, coupon })
+    setOrderOpen(false)
   }
 
   return (
@@ -54,10 +56,10 @@ export default function CartPage() {
             </div>
           </div>
         ) : (
-          /* Split 2-column layout side-by-side on mobile & desktop */
-          <div className="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-8 items-start">
-            {/* Left: Cart Items */}
-            <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-white p-2.5 sm:p-7 shadow-pop min-w-0">
+          /* 2/3 Your Cart + 1/3 Cute Mailbox trigger on BOTH mobile & desktop */
+          <div className="grid grid-cols-3 lg:grid-cols-12 gap-2.5 sm:gap-6 items-start">
+            {/* Left (2/3): Cart Items */}
+            <div className="col-span-2 lg:col-span-8 rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-white p-3 sm:p-7 shadow-pop min-w-0">
               <div className="flex flex-wrap items-baseline justify-between gap-1 sm:gap-3 border-b border-neutral-200 pb-2.5 sm:pb-4">
                 <div className="min-w-0">
                   <h1 className="font-display text-sm sm:text-3xl font-bold text-cocoa-900">Your Cart</h1>
@@ -146,48 +148,98 @@ export default function CartPage() {
               </div>
             </div>
 
-            {/* Right: Order Request Form (No auto payment gateway in MVP per Jieur.md 4.5) */}
-            <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-blush-50/70 p-2.5 sm:p-5 shadow-pop space-y-2 sm:space-y-3 min-w-0">
+            {/* Right (1/3): Cute Mailbox Trigger Card */}
+            <button
+              type="button"
+              onClick={() => setOrderOpen(true)}
+              className="col-span-1 lg:col-span-4 w-full rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-gradient-to-b from-blush-50 via-white to-butter-100/80 p-3 sm:p-6 shadow-pop hover:-translate-y-1 transition-transform text-center flex flex-col items-center justify-center gap-2 sm:gap-3 min-h-[210px] sm:min-h-[300px] group"
+            >
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl border-2 border-cocoa-800 bg-blush-200 flex items-center justify-center shadow-sm group-hover:rotate-6 transition-transform">
+                <Mail className="w-6 h-6 sm:w-8 sm:h-8 text-cocoa-900" />
+              </div>
               <div>
-                <h2 className="font-display text-sm sm:text-2xl font-bold text-cocoa-900 leading-tight">Order Request</h2>
-                <p className="text-[9.5px] sm:text-xs text-neutral-600 mt-0.5 leading-tight">
-                  Studio confirms stock &amp; payment via Zalo/Email.
+                <p className="font-display text-xs sm:text-xl font-bold text-cocoa-900 leading-tight">
+                  Order Mailbox
+                </p>
+                <p className="text-[9.5px] sm:text-xs text-neutral-600 mt-1 leading-snug">
+                  Ready to checkout? Tap to send your order request!
+                </p>
+              </div>
+              <span className="inline-flex items-center justify-center rounded-full border-2 border-cocoa-800 bg-blush-400 px-2.5 sm:px-5 py-1 sm:py-2 font-display text-[10px] sm:text-sm font-bold text-white shadow-sm">
+                Open Form →
+              </span>
+              <span className="text-[8.5px] sm:text-[11px] text-neutral-500">
+                ${total.toFixed(2)} · No card charged
+              </span>
+            </button>
+          </div>
+        )}
+
+        {/* Order Request Popup Modal */}
+        {orderOpen && (
+          <div
+            className="fixed inset-0 z-50 bg-cocoa-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+            onClick={() => setOrderOpen(false)}
+          >
+            <form
+              onSubmit={handleSubmit}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md rounded-3xl border-2 border-cocoa-800 bg-blush-50 p-5 sm:p-6 shadow-pop-lg space-y-3"
+            >
+              <button
+                type="button"
+                onClick={() => setOrderOpen(false)}
+                aria-label="Close"
+                className="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-cocoa-800 bg-white flex items-center justify-center hover:bg-blush-100"
+              >
+                <X className="w-4 h-4 text-cocoa-900" />
+              </button>
+
+              <div className="pr-8">
+                <span className="inline-flex items-center gap-1 rounded-full border border-cocoa-800 bg-butter-100 px-2.5 py-0.5 text-[10px] font-bold text-cocoa-900 mb-1.5">
+                  <Mail className="w-3 h-3" /> Order Request Mailbox
+                </span>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-cocoa-900 leading-tight">
+                  Send Your Order
+                </h2>
+                <p className="text-xs text-neutral-600 mt-0.5">
+                  Our studio confirms stock &amp; manual payment via Zalo/Email.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-[9.5px] sm:text-xs font-bold text-cocoa-900 block mb-0.5">Full Name *</label>
-                  <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Emma Watson" className="w-full h-7 sm:h-9 rounded-lg sm:rounded-xl border-2 border-cocoa-800/20 bg-white px-2 text-[10.5px] sm:text-sm" />
+                  <label className="text-[11px] font-bold text-cocoa-900 block mb-0.5">Full Name *</label>
+                  <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Emma Watson" className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs" />
                 </div>
                 <div>
-                  <label className="text-[9.5px] sm:text-xs font-bold text-cocoa-900 block mb-0.5">Phone / Zalo *</label>
-                  <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+84 / +1..." className="w-full h-7 sm:h-9 rounded-lg sm:rounded-xl border-2 border-cocoa-800/20 bg-white px-2 text-[10.5px] sm:text-sm" />
+                  <label className="text-[11px] font-bold text-cocoa-900 block mb-0.5">Phone / Zalo *</label>
+                  <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+84 / +1..." className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs" />
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-[9.5px] sm:text-xs font-bold text-cocoa-900 block mb-0.5">Email *</label>
-                  <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="emma@example.com" className="w-full h-7 sm:h-9 rounded-lg sm:rounded-xl border-2 border-cocoa-800/20 bg-white px-2 text-[10.5px] sm:text-sm" />
+                  <label className="text-[11px] font-bold text-cocoa-900 block mb-0.5">Email *</label>
+                  <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="emma@example.com" className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs" />
                 </div>
                 <div>
-                  <label className="text-[9.5px] sm:text-xs font-bold text-cocoa-900 block mb-0.5">Address *</label>
-                  <input required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, City..." className="w-full h-7 sm:h-9 rounded-lg sm:rounded-xl border-2 border-cocoa-800/20 bg-white px-2 text-[10.5px] sm:text-sm" />
+                  <label className="text-[11px] font-bold text-cocoa-900 block mb-0.5">Address *</label>
+                  <input required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, City..." className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs" />
                 </div>
               </div>
 
-              <label className="flex items-start gap-1.5 text-[9.5px] sm:text-xs text-neutral-600 cursor-pointer leading-tight">
-                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
-                <span>Handmade takes 2–7 days to craft.</span>
+              <label className="flex items-start gap-2 text-xs text-neutral-600 cursor-pointer">
+                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5" />
+                <span>I understand handmade items take 2–7 days to craft.</span>
               </label>
 
-              <button type="submit" disabled={!cart.length} className="btn-pop w-full h-8 sm:h-11 text-[10.5px] sm:text-base px-2 disabled:opacity-50">
-                Submit — ${total.toFixed(2)}
+              <button type="submit" disabled={!cart.length} className="btn-pop w-full h-11 text-sm disabled:opacity-50">
+                Submit Order Request — ${total.toFixed(2)}
               </button>
 
-              <p className="text-[9px] sm:text-[11px] text-neutral-500 flex items-center justify-center gap-1 leading-tight">
-                <ShieldCheck className="w-3 h-3 sm:w-4 sm:h-4 text-sage-700 shrink-0" />
-                <span>No card charged online</span>
+              <p className="text-[11px] text-neutral-500 flex items-center justify-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-sage-700" />
+                <span>PENDING_CONFIRMATION · No card charged online</span>
               </p>
             </form>
           </div>
