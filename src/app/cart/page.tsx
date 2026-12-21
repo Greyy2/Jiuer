@@ -57,7 +57,7 @@ export default function CartPage() {
           /* Split 2-column layout matching designUI/cart.jpeg + Jieur.md 4.5 */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left: Cart Items */}
-            <div className="lg:col-span-7 rounded-3xl border-2 border-cocoa-800 bg-white p-5 sm:p-7 shadow-pop">
+            <div className="lg:col-span-7 rounded-3xl border-2 border-cocoa-800 bg-white p-4 sm:p-7 shadow-pop">
               <div className="flex items-baseline justify-between gap-3 border-b border-neutral-200 pb-4">
                 <div>
                   <h1 className="font-display text-2xl sm:text-3xl font-bold text-cocoa-900">Your Cart</h1>

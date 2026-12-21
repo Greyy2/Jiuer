@@ -71,7 +71,7 @@ function ShopContent() {
           <select
             value={availability}
             onChange={(e) => setAvailability(e.target.value as typeof availability)}
-            className="h-9 w-full sm:w-auto rounded-full border-2 border-cocoa-800 bg-white px-3 text-xs font-display font-bold text-cocoa-900"
+            className="h-9 w-full sm:w-auto rounded-full border-2 border-cocoa-800 bg-blush-50 px-3 text-xs font-display font-bold text-cocoa-900 shadow-pop"
           >
             <option value="all">All Stock</option>
             <option value="ready_to_ship">Ready to Ship</option>
@@ -81,7 +81,7 @@ function ShopContent() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="h-9 w-full sm:w-auto rounded-full border-2 border-cocoa-800 bg-white px-3 text-xs font-display font-bold text-cocoa-900"
+            className="h-9 w-full sm:w-auto rounded-full border-2 border-cocoa-800 bg-butter-100 px-3 text-xs font-display font-bold text-cocoa-900 shadow-pop"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price_asc">Price: Low–High</option>

@@ -55,7 +55,13 @@ export default function ProductCard({ product }: { product: Product }) {
                 {discountPct}% off
               </span>
             )}
-            <span className="inline-flex items-center rounded-full bg-white/92 text-cocoa-800 border border-neutral-200 px-2 py-0.5 text-[9.5px] font-bold">
+            <span
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[9.5px] font-bold shadow-2xs ${
+                product.availability === "ready_to_ship"
+                  ? "bg-mint-100/95 text-emerald-900 border-mint-400"
+                  : "bg-butter-100/95 text-amber-900 border-butter-300"
+              }`}
+            >
               {product.availability === "ready_to_ship" ? "Ready to Ship" : "Made to Order"}
             </span>
           </div>

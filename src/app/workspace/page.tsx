@@ -420,7 +420,7 @@ export default function WorkspacePage() {
           </Link>
         </header>
 
-        <main className="p-4 sm:p-6 space-y-6">
+        <main className="p-3.5 sm:p-6 space-y-4 sm:space-y-6">
           {/* ============================================================== */}
           {/* TAB 1 (CORE): QUẢN LÝ DOANH THU & LỢI NHUẬN THEO SÀN           */}
           {/* ============================================================== */}

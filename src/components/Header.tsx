@@ -144,7 +144,7 @@ export default function Header() {
       </div>
 
       {/* 3. Two-Row Totoro-Style Filter Sub-Bar */}
-      <div className="border-b border-neutral-200 bg-white/95 backdrop-blur-sm">
+      <div className="border-b border-cocoa-800/15 bg-cream/95 backdrop-blur-sm">
         <div className="content-container py-2 flex flex-col gap-1.5">
           {/* Row 1: Category Filter */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -217,26 +217,26 @@ export default function Header() {
               </div>
 
               <div className="mt-5">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 px-1 mb-2.5">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-sage-700 px-1 mb-2.5">
                   Collections &amp; Deals
                 </p>
-                <div className="flex flex-col gap-1.5">
-                  <Link href="/" onClick={() => setMenuOpen(false)} className="px-3.5 py-2.5 rounded-xl border border-neutral-100 bg-white font-display text-sm font-semibold hover:bg-blush-50 hover:border-blush-200 transition-colors">
+                <div className="flex flex-col gap-2">
+                  <Link href="/" onClick={() => setMenuOpen(false)} className="px-3.5 py-2.5 rounded-xl border-2 border-cocoa-800/15 bg-blush-50/80 font-display text-sm font-bold text-cocoa-900 shadow-2xs hover:border-cocoa-800 hover:bg-blush-100 transition-all">
                     Home
                   </Link>
-                  <Link href="/shop" onClick={() => setMenuOpen(false)} className="px-3.5 py-2.5 rounded-xl border border-neutral-100 bg-white font-display text-sm font-semibold hover:bg-blush-50 hover:border-blush-200 transition-colors">
+                  <Link href="/shop" onClick={() => setMenuOpen(false)} className="px-3.5 py-2.5 rounded-xl border-2 border-cocoa-800/15 bg-butter-100/80 font-display text-sm font-bold text-cocoa-900 shadow-2xs hover:border-cocoa-800 hover:bg-butter-200 transition-all">
                     All Handmade Creations
                   </Link>
-                  <div className="my-1.5 border-t border-neutral-200/80" />
+                  <div className="my-1 border-t border-cocoa-800/10" />
                   {PRODUCT_TYPES.filter((t) => t.id !== "all").map((t) => (
                     <Link
                       key={t.id}
                       href={buildFilterUrl(t.id, "all")}
                       onClick={() => setMenuOpen(false)}
-                      className="px-3.5 py-2.5 rounded-xl border border-transparent font-display text-sm font-medium hover:bg-blush-50 hover:border-blush-200 flex items-center justify-between transition-colors"
+                      className="px-3.5 py-2.5 rounded-xl border border-cocoa-800/10 bg-white/90 font-display text-sm font-semibold text-cocoa-800 hover:bg-blush-50 hover:border-blush-300 flex items-center justify-between transition-all"
                     >
                       <span>{t.label}</span>
-                      <span className="inline-flex items-center justify-center rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-bold text-neutral-500">
+                      <span className="inline-flex items-center justify-center rounded-full bg-blush-100 border border-blush-200 px-2 py-0.5 text-[11px] font-bold text-cocoa-800">
                         {countByType(t.id)}
                       </span>
                     </Link>
