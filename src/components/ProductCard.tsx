@@ -80,7 +80,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </Link>
 
         {/* Product Info */}
-        <div className="p-3.5 flex flex-col flex-1 gap-1.5">
+        <div className="p-3 sm:p-3.5 flex flex-col flex-1 gap-2 sm:gap-1.5">
           {/* Yarn Color Swatches */}
           <div className="flex items-center flex-wrap gap-1.5">
             {product.colors.slice(0, 4).map((c) => (

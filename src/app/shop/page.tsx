@@ -67,26 +67,26 @@ function ShopContent() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
           <select
             value={availability}
             onChange={(e) => setAvailability(e.target.value as typeof availability)}
-            className="h-9 rounded-full border-2 border-cocoa-800 bg-white px-3.5 text-xs font-display font-bold text-cocoa-900"
+            className="h-9 w-full sm:w-auto rounded-full border-2 border-cocoa-800 bg-white px-3 text-xs font-display font-bold text-cocoa-900"
           >
-            <option value="all">All Availability</option>
-            <option value="ready_to_ship">📦 Ready to Ship</option>
-            <option value="made_to_order">🧶 Made to Order</option>
+            <option value="all">All Stock</option>
+            <option value="ready_to_ship">Ready to Ship</option>
+            <option value="made_to_order">Made to Order</option>
           </select>
 
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="h-9 rounded-full border-2 border-cocoa-800 bg-white px-3.5 text-xs font-display font-bold text-cocoa-900"
+            className="h-9 w-full sm:w-auto rounded-full border-2 border-cocoa-800 bg-white px-3 text-xs font-display font-bold text-cocoa-900"
           >
             <option value="featured">Sort: Featured</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-            <option value="rating">Highest Rated</option>
+            <option value="price_asc">Price: Low–High</option>
+            <option value="price_desc">Price: High–Low</option>
+            <option value="rating">Top Rated</option>
           </select>
         </div>
       </div>

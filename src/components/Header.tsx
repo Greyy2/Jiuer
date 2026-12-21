@@ -9,10 +9,10 @@ import { CONTENT_THEMES, PRODUCT_TYPES, PRODUCTS } from "@/lib/data"
 import { useStore } from "@/lib/store-context"
 
 const PROMOS = [
-  "100% HAND-CROCHETED WITH SOFT MILK COTTON",
-  "FREE US SHIPPING ON ORDERS OVER $75",
-  "USE CODE CROCHET15 FOR 15% OFF YOUR ORDER",
-  "GIFT-READY PACKAGING + HANDWRITTEN CARD",
+  { full: "100% HAND-CROCHETED WITH SOFT MILK COTTON", short: "100% Hand-Crocheted" },
+  { full: "FREE US SHIPPING ON ORDERS OVER $75", short: "Free Ship $75+" },
+  { full: "USE CODE CROCHET15 FOR 15% OFF YOUR ORDER", short: "Code CROCHET15 (-15%)" },
+  { full: "GIFT-READY PACKAGING + HANDWRITTEN CARD", short: "Gift-Ready Wrap" },
 ]
 
 export default function Header() {
@@ -126,15 +126,16 @@ export default function Header() {
         </nav>
       </header>
 
-      {/* 2. Announcement Marquee (Mint Green Bar) */}
-      <div className="overflow-hidden border-b-2 border-cocoa-800 bg-[#E6F7F0] py-1 text-[11.5px] sm:text-[12.5px] font-bold text-[#164E3A]">
+      {/* 2. Announcement Marquee (Mint Green Bar — compact & readable on mobile) */}
+      <div className="overflow-hidden border-b sm:border-b-2 border-cocoa-800 bg-[#E6F7F0] py-0.5 sm:py-1 text-[10.5px] sm:text-[12.5px] font-bold tracking-wide text-[#164E3A]">
         <div className="flex w-max animate-marquee whitespace-nowrap">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center" aria-hidden={dup === 1}>
               {PROMOS.map((msg, i) => (
-                <span key={i} className="mx-6 flex items-center gap-1.5">
-                  <span className="text-emerald-600">✿</span>
-                  <span>{msg}</span>
+                <span key={i} className="mx-3.5 sm:mx-6 flex items-center gap-1.5">
+                  <span className="text-emerald-600 text-[9px] sm:text-[11px]">•</span>
+                  <span className="sm:hidden">{msg.short}</span>
+                  <span className="hidden sm:inline">{msg.full}</span>
                 </span>
               ))}
             </div>
@@ -216,32 +217,35 @@ export default function Header() {
               </div>
 
               <div className="mt-5">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 mb-2">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 px-1 mb-2.5">
                   Collections &amp; Deals
                 </p>
-                <div className="flex flex-col gap-1">
-                  <Link href="/" onClick={() => setMenuOpen(false)} className="px-3 py-2 rounded-xl font-display text-sm font-semibold hover:bg-blush-50">
+                <div className="flex flex-col gap-1.5">
+                  <Link href="/" onClick={() => setMenuOpen(false)} className="px-3.5 py-2.5 rounded-xl border border-neutral-100 bg-white font-display text-sm font-semibold hover:bg-blush-50 hover:border-blush-200 transition-colors">
                     Home
                   </Link>
-                  <Link href="/shop" onClick={() => setMenuOpen(false)} className="px-3 py-2 rounded-xl font-display text-sm font-semibold hover:bg-blush-50">
+                  <Link href="/shop" onClick={() => setMenuOpen(false)} className="px-3.5 py-2.5 rounded-xl border border-neutral-100 bg-white font-display text-sm font-semibold hover:bg-blush-50 hover:border-blush-200 transition-colors">
                     All Handmade Creations
                   </Link>
+                  <div className="my-1.5 border-t border-neutral-200/80" />
                   {PRODUCT_TYPES.filter((t) => t.id !== "all").map((t) => (
                     <Link
                       key={t.id}
                       href={buildFilterUrl(t.id, "all")}
                       onClick={() => setMenuOpen(false)}
-                      className="px-3 py-2 rounded-xl font-display text-sm font-medium hover:bg-blush-50 flex items-center justify-between"
+                      className="px-3.5 py-2.5 rounded-xl border border-transparent font-display text-sm font-medium hover:bg-blush-50 hover:border-blush-200 flex items-center justify-between transition-colors"
                     >
                       <span>{t.label}</span>
-                      <span className="text-xs text-neutral-400">{countByType(t.id)}</span>
+                      <span className="inline-flex items-center justify-center rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-bold text-neutral-500">
+                        {countByType(t.id)}
+                      </span>
                     </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-6">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 mb-2">
+              <div className="mt-6 pt-5 border-t border-neutral-200/80">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 px-1 mb-2.5">
                   Management
                 </p>
                 <Link
