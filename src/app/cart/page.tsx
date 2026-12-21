@@ -16,7 +16,7 @@ export default function CartPage() {
   const [address, setAddress] = useState("")
   const [coupon, setCoupon] = useState("")
   const [agreed, setAgreed] = useState(true)
-  const [orderOpen, setOrderOpen] = useState(false)
+  const [mobileStep, setMobileStep] = useState<"cart" | "checkout">("cart")
 
   const shipping = cartSubtotal >= 75 || cartSubtotal === 0 ? 0 : 5.95
   const discount = coupon.trim().toUpperCase() === "CROCHET15" ? Number((cartSubtotal * 0.15).toFixed(2)) : 0
@@ -26,7 +26,7 @@ export default function CartPage() {
     e.preventDefault()
     if (!cart.length || !agreed) return
     submitOrderRequest({ name, email, phone, address, coupon })
-    setOrderOpen(false)
+    setMobileStep("cart")
   }
 
   return (
@@ -56,10 +56,10 @@ export default function CartPage() {
             </div>
           </div>
         ) : (
-          /* 2/3 Your Cart + 1/3 Cute Mailbox trigger on BOTH mobile & desktop */
-          <div className="grid grid-cols-3 lg:grid-cols-12 gap-2.5 sm:gap-6 items-start">
-            {/* Left (2/3): Cart Items */}
-            <div className="col-span-2 lg:col-span-8 rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-white p-3 sm:p-7 shadow-pop min-w-0">
+          /* Desktop: 2/3 Your Cart + 1/3 Order Form visible side-by-side. Mobile: 1 unified card with 2-state toggle */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+            {/* Left (2/3 on desktop, full on mobile): Your Cart */}
+            <div className={`${mobileStep === "checkout" ? "hidden lg:block" : "block"} lg:col-span-8 rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-white p-4 sm:p-7 shadow-pop min-w-0`}>
               <div className="flex flex-wrap items-baseline justify-between gap-1 sm:gap-3 border-b border-neutral-200 pb-2.5 sm:pb-4">
                 <div className="min-w-0">
                   <h1 className="font-display text-sm sm:text-3xl font-bold text-cocoa-900">Your Cart</h1>
@@ -141,73 +141,51 @@ export default function CartPage() {
                   <span>Shipping</span>
                   <span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
                 </div>
-                <div className="flex justify-between font-display text-xs sm:text-lg font-bold text-cocoa-900 pt-1.5 sm:pt-2 border-t border-neutral-200">
+                <div className="flex justify-between font-display text-sm sm:text-lg font-bold text-cocoa-900 pt-2 border-t border-neutral-200">
                   <span>Total</span>
                   <span>${total.toFixed(2)}</span>
                 </div>
+
+                {/* Mobile-only inline button to toggle into Order Request step inside the same flow */}
+                <button
+                  type="button"
+                  onClick={() => setMobileStep("checkout")}
+                  className="lg:hidden btn-pop w-full h-11 text-sm mt-3"
+                >
+                  <Mail className="w-4 h-4 mr-1.5" />
+                  Fill Order Details — ${total.toFixed(2)}
+                </button>
               </div>
             </div>
 
-            {/* Right (1/3): Cute Mailbox Trigger Card */}
-            <button
-              type="button"
-              onClick={() => setOrderOpen(true)}
-              className="col-span-1 lg:col-span-4 w-full rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-gradient-to-b from-blush-50 via-white to-butter-100/80 p-3 sm:p-6 shadow-pop hover:-translate-y-1 transition-transform text-center flex flex-col items-center justify-center gap-2 sm:gap-3 min-h-[210px] sm:min-h-[300px] group"
-            >
-              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl border-2 border-cocoa-800 bg-blush-200 flex items-center justify-center shadow-sm group-hover:rotate-6 transition-transform">
-                <Mail className="w-6 h-6 sm:w-8 sm:h-8 text-cocoa-900" />
-              </div>
-              <div>
-                <p className="font-display text-xs sm:text-xl font-bold text-cocoa-900 leading-tight">
-                  Order Mailbox
-                </p>
-                <p className="text-[9.5px] sm:text-xs text-neutral-600 mt-1 leading-snug">
-                  Ready to checkout? Tap to send your order request!
-                </p>
-              </div>
-              <span className="inline-flex items-center justify-center rounded-full border-2 border-cocoa-800 bg-blush-400 px-2.5 sm:px-5 py-1 sm:py-2 font-display text-[10px] sm:text-sm font-bold text-white shadow-sm">
-                Open Form →
-              </span>
-              <span className="text-[8.5px] sm:text-[11px] text-neutral-500">
-                ${total.toFixed(2)} · No card charged
-              </span>
-            </button>
-          </div>
-        )}
-
-        {/* Order Request Popup Modal */}
-        {orderOpen && (
-          <div
-            className="fixed inset-0 z-50 bg-cocoa-900/50 backdrop-blur-xs flex items-center justify-center p-4"
-            onClick={() => setOrderOpen(false)}
-          >
+            {/* Right (1/3 on desktop always visible; mobile shows when toggled) */}
             <form
               onSubmit={handleSubmit}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-3xl border-2 border-cocoa-800 bg-blush-50 p-5 sm:p-6 shadow-pop-lg space-y-3"
+              className={`${mobileStep === "cart" ? "hidden lg:block" : "block"} lg:col-span-4 rounded-2xl sm:rounded-3xl border-2 border-cocoa-800 bg-blush-50/80 p-4 sm:p-5 shadow-pop space-y-3 min-w-0`}
             >
-              <button
-                type="button"
-                onClick={() => setOrderOpen(false)}
-                aria-label="Close"
-                className="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-cocoa-800 bg-white flex items-center justify-center hover:bg-blush-100"
-              >
-                <X className="w-4 h-4 text-cocoa-900" />
-              </button>
-
-              <div className="pr-8">
-                <span className="inline-flex items-center gap-1 rounded-full border border-cocoa-800 bg-butter-100 px-2.5 py-0.5 text-[10px] font-bold text-cocoa-900 mb-1.5">
-                  <Mail className="w-3 h-3" /> Order Request Mailbox
-                </span>
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-cocoa-900 leading-tight">
-                  Send Your Order
-                </h2>
-                <p className="text-xs text-neutral-600 mt-0.5">
-                  Our studio confirms stock &amp; manual payment via Zalo/Email.
-                </p>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-cocoa-800 bg-butter-100 px-2.5 py-0.5 text-[10px] font-bold text-cocoa-900 mb-1">
+                    <Mail className="w-3 h-3" /> Order Request
+                  </span>
+                  <h2 className="font-display text-xl font-bold text-cocoa-900 leading-tight">
+                    Order Details
+                  </h2>
+                  <p className="text-[11px] text-neutral-600 mt-0.5">
+                    Studio confirms stock &amp; payment via Zalo/Email.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileStep("cart")}
+                  aria-label="Back to cart"
+                  className="lg:hidden inline-flex items-center gap-1 rounded-full border border-cocoa-800 bg-white px-2.5 py-1 text-[10.5px] font-bold text-cocoa-900 shrink-0"
+                >
+                  <X className="w-3 h-3" /> Cart
+                </button>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
                 <div>
                   <label className="text-[11px] font-bold text-cocoa-900 block mb-0.5">Full Name *</label>
                   <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Emma Watson" className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs" />
@@ -217,7 +195,7 @@ export default function CartPage() {
                   <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+84 / +1..." className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
                 <div>
                   <label className="text-[11px] font-bold text-cocoa-900 block mb-0.5">Email *</label>
                   <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="emma@example.com" className="w-full h-9 rounded-xl border-2 border-cocoa-800/20 bg-white px-2.5 text-xs" />
@@ -228,18 +206,18 @@ export default function CartPage() {
                 </div>
               </div>
 
-              <label className="flex items-start gap-2 text-xs text-neutral-600 cursor-pointer">
+              <label className="flex items-start gap-2 text-[11px] text-neutral-600 cursor-pointer leading-snug">
                 <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5" />
-                <span>I understand handmade items take 2–7 days to craft.</span>
+                <span>Handmade items take 2–7 days to craft.</span>
               </label>
 
               <button type="submit" disabled={!cart.length} className="btn-pop w-full h-11 text-sm disabled:opacity-50">
-                Submit Order Request — ${total.toFixed(2)}
+                Submit Order — ${total.toFixed(2)}
               </button>
 
-              <p className="text-[11px] text-neutral-500 flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-sage-700" />
-                <span>PENDING_CONFIRMATION · No card charged online</span>
+              <p className="text-[10.5px] text-neutral-500 flex items-center justify-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-sage-700 shrink-0" />
+                <span>No card charged online</span>
               </p>
             </form>
           </div>
