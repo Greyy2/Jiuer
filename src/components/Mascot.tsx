@@ -38,7 +38,12 @@ export function HandHookedStamp({ className = "w-24 h-24" }: { className?: strin
         </text>
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-2xl">🧶</span>
+        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" aria-hidden="true">
+          <circle cx="16" cy="17" r="9" fill="#FFE4EC" stroke="#2B2320" strokeWidth="2.2" />
+          <path d="M9 14C13 11.5 19 11.5 23 14" stroke="#EE4680" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8.5 19C13 16.5 19 16.5 23.5 19" stroke="#F8719D" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M22 6L26 10" stroke="#405B49" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
       </div>
     </div>
   )

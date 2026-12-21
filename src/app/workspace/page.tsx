@@ -405,7 +405,7 @@ export default function WorkspacePage() {
             </div>
           </div>
 
-          <div className="relative flex-1 max-w-sm">
+          <div className="hidden sm:block relative flex-1 max-w-sm">
             <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               value={wsSearch}

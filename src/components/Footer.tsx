@@ -31,7 +31,7 @@ export default function Footer() {
 
               <div className="rounded-2xl border-2 border-cocoa-800/20 bg-white/85 p-4 flex flex-col gap-2 text-xs text-cocoa-800 shadow-2xs">
                 <span className="font-display text-[11px] font-bold uppercase tracking-wider text-cocoa-900 border-b border-neutral-200 pb-1">
-                  🧶 Studio &amp; Order Support
+                  Studio &amp; Order Support
                 </span>
                 <div className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-blush-500 shrink-0" />
@@ -51,11 +51,11 @@ export default function Footer() {
             {/* Col 2: Shop */}
             <div className="md:col-span-2 flex flex-col gap-2 text-xs">
               <h4 className="font-display text-sm font-bold text-cocoa-900 mb-1">Shop</h4>
-              <Link href="/shop?type=flowers" className="hover:text-blush-500">🌷 Crochet Flowers</Link>
-              <Link href="/shop?type=animals" className="hover:text-blush-500">🧸 Cute Animals</Link>
-              <Link href="/shop?type=dolls" className="hover:text-blush-500">🎀 Dolls &amp; Buddies</Link>
-              <Link href="/shop?type=accessories" className="hover:text-blush-500">🧶 Accessories</Link>
-              <Link href="/shop?type=custom" className="hover:text-blush-500">✨ Custom Orders</Link>
+              <Link href="/shop?type=flowers" className="hover:text-blush-500">Crochet Flowers</Link>
+              <Link href="/shop?type=animals" className="hover:text-blush-500">Cute Animals</Link>
+              <Link href="/shop?type=dolls" className="hover:text-blush-500">Dolls &amp; Buddies</Link>
+              <Link href="/shop?type=accessories" className="hover:text-blush-500">Accessories</Link>
+              <Link href="/shop?type=custom" className="hover:text-blush-500">Custom Orders</Link>
             </div>
 
             {/* Col 3: Policies */}
@@ -64,14 +64,14 @@ export default function Footer() {
               <Link href="/shop" className="hover:text-blush-500">Deposit &amp; Custom Order Policy</Link>
               <Link href="/shop" className="hover:text-blush-500">Yarn Care &amp; Washing Guide</Link>
               <Link href="/cart" className="hover:text-blush-500">Shipping &amp; Packaging</Link>
-              <Link href="/workspace" className="hover:text-blush-500 font-bold text-sage-700">🏢 Business Workspace (Admin)</Link>
+              <Link href="/workspace" className="hover:text-blush-500 font-bold text-sage-700">Business Workspace (Admin)</Link>
             </div>
 
             {/* Col 4: Craft Promise */}
             <div className="md:col-span-3 rounded-2xl border-2 border-cocoa-800 bg-white p-4 shadow-pop">
               <p className="font-display text-sm font-bold text-cocoa-900">100% Handmade Guarantee</p>
               <p className="text-xs text-neutral-600 mt-1.5 leading-relaxed">
-                Every Jieur creation is crocheted by hand using soft milk cotton yarn. Transparent photo labeling (`REAL_PHOTO` vs `MOCKUP`).
+                Every Jieur creation is crocheted by hand using soft milk cotton yarn, with clear labeling between real studio photos and mockups.
               </p>
             </div>
           </div>

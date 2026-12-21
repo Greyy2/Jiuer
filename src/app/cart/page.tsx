@@ -58,12 +58,12 @@ export default function CartPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left: Cart Items */}
             <div className="lg:col-span-7 rounded-3xl border-2 border-cocoa-800 bg-white p-5 sm:p-7 shadow-pop">
-              <div className="flex items-baseline justify-between border-b border-neutral-200 pb-4">
+              <div className="flex items-baseline justify-between gap-3 border-b border-neutral-200 pb-4">
                 <div>
                   <h1 className="font-display text-2xl sm:text-3xl font-bold text-cocoa-900">Your Cart</h1>
                   <p className="text-xs text-neutral-500 mt-0.5">{cart.length} item(s) · Try code CROCHET15 for 15% off</p>
                 </div>
-                <Link href="/shop" className="text-xs font-bold text-blush-500 hover:underline">
+                <Link href="/shop" className="text-xs font-bold text-blush-500 hover:underline whitespace-nowrap shrink-0">
                   ← Continue Shopping
                 </Link>
               </div>

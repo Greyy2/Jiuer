@@ -37,9 +37,6 @@ export default function CategoryCircles() {
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <span className="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-white/95 border border-cocoa-800 text-xs flex items-center justify-center shadow-2xs">
-                {cat.emoji}
-              </span>
             </div>
             <span className="font-display text-[12px] sm:text-[13px] font-bold text-cocoa-900 mt-2 group-hover:text-blush-500 transition-colors leading-tight">
               {cat.title}

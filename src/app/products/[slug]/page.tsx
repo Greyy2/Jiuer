@@ -71,7 +71,7 @@ export default function ProductDetailPage() {
             <div className="relative flex-1 aspect-[4/5] rounded-3xl overflow-hidden border-2 border-cocoa-800 bg-white shadow-pop">
               <Image src={activeGalleryItem.url} alt={product.title} fill className="object-cover" />
               <span className="absolute top-3 left-3 rounded-full border border-cocoa-800 bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-cocoa-800">
-                {activeGalleryItem.type === "REAL_PHOTO" ? "📷 REAL PHOTO" : `🎨 ${activeGalleryItem.type}`}
+                {activeGalleryItem.type === "REAL_PHOTO" ? "REAL PHOTO" : activeGalleryItem.type}
               </span>
             </div>
           </div>
@@ -99,15 +99,15 @@ export default function ProductDetailPage() {
             {/* Materials & Specs Cards */}
             <div className="rounded-2xl border border-neutral-200 bg-white p-4 space-y-3 text-xs">
               <div>
-                <p className="font-display font-bold text-cocoa-900">🧶 Yarn &amp; Material</p>
+                <p className="font-display font-bold text-cocoa-900">Yarn &amp; Material</p>
                 <p className="text-neutral-600 mt-0.5">{product.yarnMaterial}</p>
               </div>
               <div className="border-t border-neutral-100 pt-2.5">
-                <p className="font-display font-bold text-cocoa-900">📏 Dimensions</p>
+                <p className="font-display font-bold text-cocoa-900">Dimensions</p>
                 <p className="text-neutral-600 mt-0.5">{product.dimensions}</p>
               </div>
               <div className="border-t border-neutral-100 pt-2.5">
-                <p className="font-display font-bold text-cocoa-900">🫧 Care Instructions</p>
+                <p className="font-display font-bold text-cocoa-900">Care Instructions</p>
                 <p className="text-neutral-600 mt-0.5">{product.care}</p>
               </div>
             </div>
@@ -197,7 +197,7 @@ export default function ProductDetailPage() {
             {/* Custom / Gift Note */}
             <div>
               <label className="font-display text-xs font-bold text-cocoa-900 block mb-1.5">
-                ✨ Gift Note or Custom Yarn Request (optional)
+                Gift Note or Custom Yarn Request (optional)
               </label>
               <textarea
                 rows={2}
@@ -208,27 +208,40 @@ export default function ProductDetailPage() {
               />
             </div>
 
-            {/* Quantity + Actions */}
-            <div className="flex items-center gap-3">
-              <div className="inline-flex items-center rounded-full border-2 border-cocoa-800 bg-neutral-50 px-2 h-11">
-                <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} className="p-1.5" aria-label="Decrease">
-                  <Minus className="w-3.5 h-3.5" />
-                </button>
-                <span className="w-8 text-center font-display text-sm font-bold">{qty}</span>
-                <button type="button" onClick={() => setQty(qty + 1)} className="p-1.5" aria-label="Increase">
-                  <Plus className="w-3.5 h-3.5" />
+            {/* Quantity + Actions (Clean stacked layout on mobile 390px, inline on sm+) */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex items-center justify-between sm:justify-start gap-3">
+                <div className="inline-flex items-center rounded-full border-2 border-cocoa-800 bg-neutral-50 px-2 h-11">
+                  <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} className="p-1.5" aria-label="Decrease">
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="w-8 text-center font-display text-sm font-bold">{qty}</span>
+                  <button type="button" onClick={() => setQty(qty + 1)} className="p-1.5" aria-label="Increase">
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => toggleWishlist(product.id)}
+                  className={`sm:hidden h-11 w-11 rounded-full border-2 border-cocoa-800 flex items-center justify-center shrink-0 ${
+                    wished ? "bg-blush-500 text-white" : "bg-white text-cocoa-800"
+                  }`}
+                  aria-label="Wishlist"
+                >
+                  <Heart className={`w-4 h-4 ${wished ? "fill-white" : ""}`} />
                 </button>
               </div>
 
-              <button type="button" onClick={handleAdd} className="btn-pop flex-1 h-11">
-                {added ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+              <button type="button" onClick={handleAdd} className="btn-pop w-full sm:flex-1 h-11 whitespace-nowrap">
+                {added ? <Check className="w-4 h-4 shrink-0" /> : <ShoppingBag className="w-4 h-4 shrink-0" />}
                 <span>{added ? "Added to Cart!" : `Add to Cart — $${(product.price * qty).toFixed(2)}`}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => toggleWishlist(product.id)}
-                className={`h-11 w-11 rounded-full border-2 border-cocoa-800 flex items-center justify-center ${
+                className={`hidden sm:flex h-11 w-11 rounded-full border-2 border-cocoa-800 items-center justify-center shrink-0 ${
                   wished ? "bg-blush-500 text-white" : "bg-white text-cocoa-800"
                 }`}
                 aria-label="Wishlist"

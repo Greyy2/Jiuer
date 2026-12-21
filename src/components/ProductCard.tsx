@@ -44,19 +44,19 @@ export default function ProductCard({ product }: { product: Product }) {
           />
 
           {/* Top-left badges */}
-          <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 pointer-events-none">
+          <div className="absolute top-2 left-2 z-10 flex flex-col gap-1 pointer-events-none">
             {product.isHot && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-blush-500 text-white px-2.5 py-0.5 text-[10px] font-bold shadow-sm">
-                ⚡ Popular
+              <span className="inline-flex items-center rounded-full bg-blush-500 text-white px-2 py-0.5 text-[10px] font-bold shadow-sm">
+                Popular
               </span>
             )}
             {discountPct > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-rose-500 text-white px-2.5 py-0.5 text-[10px] font-bold shadow-sm">
-                🏷️ {discountPct}% off
+              <span className="inline-flex items-center rounded-full bg-rose-500 text-white px-2 py-0.5 text-[10px] font-bold shadow-sm">
+                {discountPct}% off
               </span>
             )}
-            <span className="inline-flex items-center rounded-full bg-white/90 text-cocoa-800 border border-neutral-200 px-2 py-0.5 text-[9.5px] font-bold">
-              {product.availability === "ready_to_ship" ? "📦 Ready to Ship" : "🧶 Made to Order"}
+            <span className="inline-flex items-center rounded-full bg-white/92 text-cocoa-800 border border-neutral-200 px-2 py-0.5 text-[9.5px] font-bold">
+              {product.availability === "ready_to_ship" ? "Ready to Ship" : "Made to Order"}
             </span>
           </div>
 
@@ -82,35 +82,37 @@ export default function ProductCard({ product }: { product: Product }) {
         {/* Product Info */}
         <div className="p-3.5 flex flex-col flex-1 gap-1.5">
           {/* Yarn Color Swatches */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center flex-wrap gap-1.5">
             {product.colors.slice(0, 4).map((c) => (
               <span
                 key={c.name}
                 title={c.name}
-                className="w-3.5 h-3.5 rounded-full border border-neutral-300"
+                className="w-3.5 h-3.5 rounded-full border border-neutral-300 shrink-0"
                 style={{ backgroundColor: c.hex }}
               />
             ))}
-            <span className="text-[10.5px] text-neutral-400 ml-1">
-              {product.colors.length} yarn colors
+            <span className="text-[10px] sm:text-[10.5px] text-neutral-400 whitespace-nowrap">
+              {product.colors.length} colors
             </span>
           </div>
 
           <Link
             href={`/products/${product.slug}`}
-            className="font-display text-[14px] font-bold text-cocoa-900 leading-snug line-clamp-2 hover:text-blush-500 transition-colors"
+            className="font-display text-[13px] sm:text-[14px] font-bold text-cocoa-900 leading-snug line-clamp-2 hover:text-blush-500 transition-colors"
           >
             {product.title}
           </Link>
 
-          <p className="text-[11.5px] text-neutral-500 line-clamp-1">{product.shortDesc}</p>
+          <p className="hidden sm:block text-[11.5px] text-neutral-500 line-clamp-1">{product.shortDesc}</p>
 
-          <div className="flex items-center gap-1 text-[11px] text-amber-500 mt-auto pt-1">
-            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-            <span className="font-bold text-cocoa-800">{product.rating.toFixed(1)}</span>
+          <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-[11px] text-amber-500 mt-auto pt-1">
+            <span className="inline-flex items-center gap-0.5">
+              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+              <span className="font-bold text-cocoa-800">{product.rating.toFixed(1)}</span>
+            </span>
             <span className="text-neutral-400">({product.reviewCount})</span>
-            <span className="text-neutral-300 mx-1">·</span>
-            <span className="text-sage-700 font-semibold">{product.leadTimeDays}</span>
+            <span className="hidden sm:inline text-neutral-300">·</span>
+            <span className="hidden sm:inline text-sage-700 font-semibold">{product.leadTimeDays}</span>
           </div>
 
           <div className="flex items-baseline gap-2 pt-0.5">

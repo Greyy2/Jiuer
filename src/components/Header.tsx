@@ -9,10 +9,10 @@ import { CONTENT_THEMES, PRODUCT_TYPES, PRODUCTS } from "@/lib/data"
 import { useStore } from "@/lib/store-context"
 
 const PROMOS = [
-  "🧶 100% HAND-CROCHETED WITH SOFT MILK COTTON",
-  "🚚 FREE US SHIPPING ON ORDERS OVER $75",
-  "🏷️ USE CODE CROCHET15 FOR 15% OFF YOUR ORDER",
-  "🎁 GIFT-READY PACKAGING + HANDWRITTEN CARD",
+  "100% HAND-CROCHETED WITH SOFT MILK COTTON",
+  "FREE US SHIPPING ON ORDERS OVER $75",
+  "USE CODE CROCHET15 FOR 15% OFF YOUR ORDER",
+  "GIFT-READY PACKAGING + HANDWRITTEN CARD",
 ]
 
 export default function Header() {
@@ -148,7 +148,7 @@ export default function Header() {
           {/* Row 1: Category Filter */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-400 shrink-0 mr-1">
-              🧶 Category:
+              Category:
             </span>
             {PRODUCT_TYPES.map((t) => {
               const active = pathname === "/shop" ? activeType === t.id : t.id === "all" && pathname === "/"
@@ -156,13 +156,12 @@ export default function Header() {
                 <Link
                   key={t.id}
                   href={buildFilterUrl(t.id, activeTheme)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-display font-bold shrink-0 border transition-all ${
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-display font-bold shrink-0 border transition-all whitespace-nowrap ${
                     active
                       ? "border-cocoa-800 bg-blush-100 text-cocoa-900 shadow-2xs"
                       : "border-neutral-200 bg-white text-neutral-700 hover:border-blush-300 hover:bg-blush-50/60"
                   }`}
                 >
-                  <span>{t.emoji}</span>
                   <span>{t.label}</span>
                   <span className="text-[10px] text-neutral-500">({countByType(t.id)})</span>
                 </Link>
@@ -173,7 +172,7 @@ export default function Header() {
           {/* Row 2: Theme / Occasion Filter */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-400 shrink-0 mr-1">
-              ✨ Theme:
+              Theme:
             </span>
             {CONTENT_THEMES.map((th) => {
               const active = pathname === "/shop" && activeTheme === th.id
@@ -181,13 +180,12 @@ export default function Header() {
                 <Link
                   key={th.id}
                   href={buildFilterUrl(activeType, th.id)}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 border transition-all ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 border transition-all whitespace-nowrap ${
                     active
                       ? "border-cocoa-900 bg-cocoa-900 text-white"
                       : "border-neutral-200 bg-neutral-50/70 text-neutral-600 hover:border-neutral-400"
                   }`}
                 >
-                  <span>{th.emoji}</span>
                   <span>{th.label}</span>
                 </Link>
               )
@@ -219,14 +217,14 @@ export default function Header() {
 
               <div className="mt-5">
                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 mb-2">
-                  🌸 Collections & Deals
+                  Collections &amp; Deals
                 </p>
                 <div className="flex flex-col gap-1">
                   <Link href="/" onClick={() => setMenuOpen(false)} className="px-3 py-2 rounded-xl font-display text-sm font-semibold hover:bg-blush-50">
-                    🏠 Home
+                    Home
                   </Link>
                   <Link href="/shop" onClick={() => setMenuOpen(false)} className="px-3 py-2 rounded-xl font-display text-sm font-semibold hover:bg-blush-50">
-                    🛍️ All Handmade Creations
+                    All Handmade Creations
                   </Link>
                   {PRODUCT_TYPES.filter((t) => t.id !== "all").map((t) => (
                     <Link
@@ -235,7 +233,7 @@ export default function Header() {
                       onClick={() => setMenuOpen(false)}
                       className="px-3 py-2 rounded-xl font-display text-sm font-medium hover:bg-blush-50 flex items-center justify-between"
                     >
-                      <span>{t.emoji} {t.label}</span>
+                      <span>{t.label}</span>
                       <span className="text-xs text-neutral-400">{countByType(t.id)}</span>
                     </Link>
                   ))}
@@ -244,7 +242,7 @@ export default function Header() {
 
               <div className="mt-6">
                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 mb-2">
-                  🏢 Management
+                  Management
                 </p>
                 <Link
                   href="/workspace"
