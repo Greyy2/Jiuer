@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-cocoa-800 antialiased font-sans;
+    background-image: radial-gradient(rgba(238, 70, 128, 0.10) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-blush-200 text-cocoa-900;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .content-container {
+    @apply max-w-[1440px] w-full mx-auto px-4 sm:px-6;
+  }
+
+  .btn-pop {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cocoa-800 bg-blush-400 px-6 py-2.5 font-display text-[14px] font-bold text-white shadow-pop transition-all duration-150 hover:-translate-y-0.5 hover:bg-blush-500 hover:shadow-pop-lg active:translate-y-0.5 active:shadow-none;
+  }
+
+  .btn-pop-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cocoa-800 bg-white px-5 py-2 font-display text-[13px] font-bold text-cocoa-800 shadow-pop transition-all duration-150 hover:-translate-y-0.5 hover:bg-blush-50;
+  }
+
+  .card-btn {
+    @apply w-full h-9 sm:h-10 rounded-full border-2 border-cocoa-800 bg-cocoa-900 text-white font-display text-[12px] sm:text-[13px] font-bold shadow-sm transition-all hover:bg-cocoa-800 active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer;
+  }
+
+  .sticker-badge {
+    @apply inline-flex items-center gap-1 rounded-full border-2 border-cocoa-800 px-3 py-0.5 font-display text-[11px] font-bold text-cocoa-800;
+  }
+}
+
+/* Totoro-inspired Layered Hero Typography & Sticker CTA */
+.hero-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-fredoka), "Fredoka", sans-serif;
+  font-size: clamp(38px, 5vw, 76px);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: 0.01em;
+  text-shadow: 0 4px 14px rgba(43, 35, 32, 0.38);
+}
+
+.hero-title-tilted {
+  display: inline-block;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+.hero-title-sub {
+  display: block;
+  color: #ffe6a3;
+  font-size: 0.65em;
+  margin-top: 8px;
+  position: relative;
+  width: fit-content;
+  transform: rotate(-3deg);
+  text-shadow: 0 3px 10px rgba(43, 35, 32, 0.35);
+}
+
+.hero-title-sub::after {
+  content: "";
+  position: absolute;
+  left: 1%;
+  bottom: -7px;
+  width: 102%;
+  height: 6px;
+  background: #ffe6a3;
+  border-radius: 9999px;
+  transform: rotate(-0.5deg);
+}
+
+.shop-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 24px;
+  background: #fff1cb;
+  color: #2b2320;
+  border: 3px solid #2b2320;
+  border-radius: 9999px;
+  font-family: var(--font-patrick-hand), "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(19px, 1.9vw, 25px);
+  font-weight: 700;
+  box-shadow: 0 5px 0 #2b2320;
+  transform: rotate(-2deg);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
+  cursor: pointer;
+}
+
+.shop-button:hover {
+  background: #ffffff;
+  transform: translateY(-4px) rotate(-0.8deg) scale(1.02);
+  box-shadow: 0 8px 0 #2b2320;
+}
+
+.shop-button:active {
+  transform: translateY(3px) rotate(-2deg) scale(0.98);
+  box-shadow: 0 2px 0 #2b2320;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-float, .animate-wiggle {
+    animation: none !important;
+  }
+  .shop-button {
+    transition: none;
+  }
+}
